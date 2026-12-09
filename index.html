@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f6fc">
+  <title>TASKIFY — Plan better. Do more.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <a class="brand" id="brand" href="#"><span class="mark" aria-hidden="true">▥</span>TASKIFY</a>
+        <button type="button" class="close sidebar-close" id="sidebarClose" aria-label="Close navigation menu">×</button>
+      </div>
+      <p class="side-label">WORKSPACE</p>
+      <nav>
+        <button type="button" class="nav active" data-filter="all"><span class="nav-ico" aria-hidden="true">▦</span><span>Overview</span><b id="navAll">0</b></button>
+        <button type="button" class="nav" data-filter="today"><span class="nav-ico" aria-hidden="true">◷</span><span>Today</span><b id="navToday">0</b></button>
+        <button type="button" class="nav" data-filter="pending"><span class="nav-ico" aria-hidden="true">◌</span><span>Pending</span><b id="navPending">0</b></button>
+        <button type="button" class="nav" data-filter="completed"><span class="nav-ico" aria-hidden="true">✓</span><span>Completed</span><b id="navCompleted">0</b></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="tip">
+          <span>✦</span>
+          <h3>Small steps.<br>Big progress.</h3>
+          <p>Keep moving forward, one task at a time.</p>
+        </div>
+        <div class="profile">
+          <span class="avatar">S</span>
+          <div>
+            <strong>My Workspace</strong>
+            <small>Personal account</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <button type="button" class="menu" id="menu" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <div class="crumb">Workspace　/　<strong id="crumb">Overview</strong></div>
+        <div class="date" id="date"></div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <div class="eyebrow">● YOUR PERSONAL PRODUCTIVITY SPACE</div>
+          <h1 id="greeting">Good day <span>✦</span></h1>
+          <p>Make today count. Your next achievement starts here.</p>
+        </div>
+        <button type="button" class="primary" id="add">＋ Add new task</button>
+      </section>
+
+      <section class="stats" aria-label="Task statistics">
+        <article>
+          <div class="stat-head">Total tasks <i class="purple" aria-hidden="true">▤</i></div>
+          <strong id="total">0</strong>
+          <small>● All your tasks in one place</small>
+        </article>
+        <article>
+          <div class="stat-head">In progress <i class="orange" aria-hidden="true">◷</i></div>
+          <strong id="pending">0</strong>
+          <small>● Tasks waiting for you</small>
+        </article>
+        <article>
+          <div class="stat-head">Completed <i class="green" aria-hidden="true">✓</i></div>
+          <strong id="completed">0</strong>
+          <small>● Wins worth celebrating</small>
+        </article>
+        <article>
+          <div class="stat-head">Completion rate <i class="blue" aria-hidden="true">↗</i></div>
+          <strong><span id="rate">0</span><sup>%</sup></strong>
+          <div class="bar"><span id="bar"></span></div>
+          <small>Your productivity at a glance</small>
+        </article>
+      </section>
+
+      <section class="columns">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">STAY ON TRACK</div>
+              <h2 id="listTitle">Your tasks</h2>
+            </div>
+            <div class="tools">
+              <input id="search" placeholder="⌕  Search tasks..." type="search" aria-label="Search tasks by title">
+              <select id="categoryFilter" aria-label="Filter tasks by category">
+                <option value="all">All categories</option>
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Filter tasks by status">
+            <button type="button" class="tab active" data-tab="all" role="tab" aria-selected="true">All <span id="allTab">0</span></button>
+            <button type="button" class="tab" data-tab="pending" role="tab" aria-selected="false">Pending <span id="pendingTab">0</span></button>
+            <button type="button" class="tab" data-tab="completed" role="tab" aria-selected="false">Completed <span id="completedTab">0</span></button>
+          </div>
+
+          <div id="taskList"></div>
+
+          <div class="empty" id="empty">
+            <div>✦</div>
+            <h3 id="emptyTitle">No tasks here yet</h3>
+            <p id="emptyDesc">Add a task to turn your plans into progress.</p>
+            <div class="empty-actions">
+              <button type="button" class="secondary" id="firstTask">＋ Create your first task</button>
+              <button type="button" class="cancel" id="resetFilters" hidden>Clear filters</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="right">
+          <div class="focus">
+            <div class="focus-head">✦　TODAY'S FOCUS <span>KEEP GOING</span></div>
+            <h2>Progress is<br><em>built daily.</em></h2>
+            <p>Every completed task is a step closer to your goals. Stay consistent.</p>
+            <div class="focus-label">Your completion rate <b id="focusRate">0%</b></div>
+            <div class="focusbar"><span id="focusBar"></span></div>
+            <small>You've got this.　✧</small>
+          </div>
+
+          <div class="categories">
+            <div class="eyebrow">YOUR WORKLOAD</div>
+            <h3>By category</h3>
+            <div id="breakdown"></div>
+          </div>
+
+          <div class="quote">
+            <b>“</b>
+            <p>The secret of getting ahead is getting started.</p>
+            <small>— Mark Twain</small>
+          </div>
+        </aside>
+      </section>
+
+      <footer>© 2026 TASKIFY <span>Designed to help you do more, with less stress　✦</span></footer>
+    </main>
+  </div>
+
+  <div class="backdrop" id="backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">MAKE IT HAPPEN</div>
+          <h2 id="modalTitle">Create a task</h2>
+        </div>
+        <button type="button" class="close" id="close" aria-label="Close modal">×</button>
+      </div>
+      <form id="form" novalidate>
+        <input type="hidden" id="taskId">
+        <label for="title">Task title <em>*</em></label>
+        <input id="title" maxlength="90" placeholder="What needs to get done?" required aria-describedby="titleError">
+        <div class="field-error" id="titleError" role="alert" hidden></div>
+
+        <label for="description">Description <small>OPTIONAL</small></label>
+        <textarea id="description" maxlength="280" placeholder="Add a little more detail..."></textarea>
+
+        <div class="form-row">
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Personal">Personal</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="due">Due date</label>
+            <input id="due" type="date" aria-describedby="dueError">
+            <div class="field-error" id="dueError" role="alert" hidden></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="cancel" id="cancel">Cancel</button>
+          <button type="submit" class="primary" id="save">Create task　↗</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="backdrop" id="confirmBackdrop" hidden>
+    <section class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">CONFIRM ACTION</div>
+          <h2 id="confirmTitle">Delete task?</h2>
+        </div>
+        <button type="button" class="close" id="confirmClose" aria-label="Close confirmation">×</button>
+      </div>
+      <p class="confirm-text" id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button type="button" class="cancel" id="confirmCancel">Cancel</button>
+        <button type="button" class="danger" id="confirmDelete">Delete task</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
